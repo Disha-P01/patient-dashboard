@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | Jessica Taylor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Fetching patient data...</div>
+</div>
+
+<!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="logo-container">
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i>
+            <span>MediCare</span>
+        </div>
+    </div>
+
+    <ul class="nav-menu">
+        <li class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </li>
+        <li class="nav-item">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Appointments</span>
+        </li>
+        <li class="nav-item">
+            <i class="fas fa-user-injured"></i>
+            <span>Patients</span>
+        </li>
+        <li class="nav-item">
+            <i class="fas fa-pills"></i>
+            <span>Medications</span>
+        </li>
+        <li class="nav-item">
+            <i class="fas fa-file-medical"></i>
+            <span>Reports</span>
+        </li>
+        <li class="nav-item">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </li>
+    </ul>
+
+    <div class="nav-footer">
+        <div class="user-profile">
+            <div class="user-avatar">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <div>
+                <div>Dr. Smith</div>
+                <div style="font-size: 12px; color: #a0aec0;">Cardiologist</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <label>
+                <input type="text" placeholder="Search patients, reports, appointments...">
+            </label>
+        </div>
+
+        <div class="user-controls">
+            <div class="notification-icon">
+                <i class="far fa-bell"></i>
+                <div class="notification-badge">3</div>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="user-name">Dr. Smith</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="content">
+        <div class="page-header">
+            <h1 class="page-title">Patient Dashboard</h1>
+            <div>
+                <button class="btn">
+                    <i class="fas fa-print"></i> Print Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Patient Profile Card -->
+            <div class="patient-profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img id="patient-avatar" src="" alt="Jessica Taylor">
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="patient-name">Jessica Taylor</h2>
+                        <p id="patient-gender-age">Female, 28 years</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="appt-count">12</div>
+                                <div class="stat-label">Appts</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="prescription-count">7</div>
+                                <div class="stat-label">Rx</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="lab-count">9</div>
+                                <div class="stat-label">Labs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Date of Birth</div>
+                        <div class="detail-value" id="patient-dob">August 23, 1996</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value" id="patient-phone">(415) 555-1234</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Emergency Contact</div>
+                        <div class="detail-value" id="patient-emergency">(415) 555-5678</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Insurance</div>
+                        <div class="detail-value" id="patient-insurance">Sunrise Health Assurance</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Information Card -->
+            <div class="key-info-card">
+                <div class="card-header">
+                    <h3 class="card-title">Key Information</h3>
+                    <div class="card-action">
+                        <i class="fas fa-edit"></i> Edit
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Blood Type</div>
+                        <div class="info-value">O+</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Height</div>
+                        <div class="info-value">5'7" (170cm)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Weight</div>
+                        <div class="info-value">143 lbs (65kg)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">BMI</div>
+                        <div class="info-value">22.4</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Last Visit</div>
+                        <div class="info-value" id="last-visit">Jun 15, 2025</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Next Appointment</div>
+                        <div class="info-value" id="next-appt">Jul 20, 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Card -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="card-title">Blood Pressure History</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="bloodPressureChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Diagnosis History Table -->
+            <div class="data-card">
+                <div class="card-header">
+                    <h3 class="card-title">Diagnosis History</h3>
+                    <div class="card-action">
+                        View All <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Diagnosis</th>
+                            <th>Status</th>
+                            <th>Physician</th>
+                        </tr>
+                        </thead>
+                        <tbody id="diagnosis-history">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Lab Results Table -->
+            <div class="data-card">
+                <div class="card-header">
+                    <h3 class="card-title">Lab Results</h3>
+                    <div class="card-action">
+                        View All <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Test Name</th>
+                            <th>Result</th>
+                            <th>Reference Range</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                        </thead>
+                        <tbody id="lab-results">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
